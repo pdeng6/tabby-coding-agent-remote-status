@@ -1,0 +1,11 @@
+{
+  "name": "tabby-coding-agent-remote-status",
+  "version": "0.3.0",
+  "description": "Marks Claude Code, Codex and Antigravity CLI tabs you have not looked at yet: tab color, taskbar flash and badge, spoken announcement",
+  "keywords": [
+    "tabby-plugin"
+  ],
+  "main": "index.js",
+  "author": "Pan Deng",
+  "license": "MIT"
+}

@@ -1,0 +1,21 @@
+/* ===== Coding agent tab status (with the tabby-coding-agent-remote-status plugin) =====
+ * The plugin gives a tab the marker color #ff9801 when Claude finishes (✅),
+ * needs approval (❓) or stops with an error (❌) there and you have not looked
+ * yet. It clears the color when you view the tab. This CSS turns that thin
+ * color bar into an orange overlay. Other tab colors you pick yourself are
+ * left alone.
+ */
+tab-header .colorbar[style*="255, 152, 1"],
+tab-header .colorbar[style*="ff9801"] {
+    top: 0 !important;
+    height: auto !important;
+    opacity: 0.35;
+    border-bottom: 5px solid #ff9800;
+    pointer-events: none;          /* keep clicks and dragging working */
+    animation: claude-unread-pulse 1.6s ease-in-out infinite;
+}
+
+/* Slow pulse; remove the animation line above to disable it */
+@keyframes claude-unread-pulse {
+    50% { opacity: 0.15; }
+}
