@@ -205,19 +205,17 @@ Leave `set-titles` off, or tmux will overwrite the title set by the hook.
 
 ### 3. Plugin, in Tabby on Windows
 
-```bash
-scripts/package-plugin.sh        # runs the tests, writes dist/tabby-coding-agent-remote-status-<version>.zip
-```
+Download `tabby-coding-agent-remote-status-<version>.zip` from the
+[latest release](https://github.com/pdeng6/tabby-coding-agent-remote-status/releases/latest),
+or build it yourself with `scripts/package-plugin.sh` (needs Node and Python 3), which
+runs the tests and writes the zip to `dist/`.
 
-1. Quit Tabby. When upgrading from `tabby-claude-remote-status` (0.2.x), delete
-   that folder from `plugins\node_modules\`, or both plugins will run. If you
-   changed options under `claudeRemoteStatus:` in `config.yaml`, rename the key
-   to `codingAgentRemoteStatus:`.
+1. Quit Tabby.
 2. Unzip into `%APPDATA%\tabby\plugins\node_modules\`, so that
    `…\node_modules\tabby-coding-agent-remote-status\package.json` exists. Watch out
    for an extra folder level from the unzip tool.
 3. Start Tabby. **Settings → Plugins** lists `coding-agent-remote-status`.
-4. **Settings → Appearance → Custom CSS**: paste `plugin/custom.css`.
+4. **Settings → Appearance → Custom CSS**: paste `custom.css` from that folder.
 5. In `%APPDATA%\tabby\config.yaml` make sure SSH tabs follow remote titles:
 
    ```yaml
@@ -256,7 +254,7 @@ Open the console with **Settings → Application → Debugging → Open DevTools
 | Title never changes | `disableDynamicTitle: true` in Tabby; Claude inside tmux without `allow-passthrough`; Claude session started before the hook env was set (restart it) |
 | Codex title never changes | Hooks not trusted yet; or Codex is attached to its background server: start it with `codex --no-daemon` |
 | Title changes but no desktop notification or progress bar | Tabby 1.0.238 or older |
-| One tab stays orange forever | A marker color saved when Tabby quit and restored on start. Fixed in 0.2.2 (`drop stale marker` in the log); otherwise close and reopen the tab |
+| One tab stays orange forever | A marker color saved when Tabby quit and restored on start. The plugin normally removes it (`drop stale marker` in the log); otherwise close and reopen the tab |
 | `SplitTabDropZoneComponent.layout` error in the console | A Tabby bug when dragging tabs, unrelated to this plugin |
 
 Check the hook itself on the host:
